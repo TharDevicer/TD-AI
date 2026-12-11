@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101522">
+<title>TD-AI | Personal AI Assistant</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101522;color:#fff;
+ font-family:Arial,sans-serif;
+ display:flex;height:100vh;overflow:hidden
+}
+.sidebar{
+ width:260px;background:#171e2d;padding:20px;
+ display:flex;flex-direction:column
+}
+.logo{font-size:27px;font-weight:bold;color:#e9bd64}
+.newchat{
+ margin-top:30px;padding:13px;border:1px solid #46516a;
+ border-radius:10px;color:white;background:transparent;
+ cursor:pointer
+}
+.history{margin-top:30px;color:#aeb8ca;font-size:14px}
+.main{flex:1;display:flex;flex-direction:column}
+header{
+ padding:20px;border-bottom:1px solid #293145;
+ display:flex;justify-content:space-between
+}
+header span{color:#e9bd64}
+.chat{
+ flex:1;overflow:auto;padding:25px;
+ display:flex;flex-direction:column;align-items:center
+}
+.welcome{margin:auto;text-align:center}
+.welcome h1{font-size:36px}
+.welcome p{color:#9ba8bd}
+.input-area{padding:20px;max-width:850px;width:100%;margin:auto}
+form{
+ display:flex;gap:10px;padding:10px;
+ background:#202a3d;border:1px solid #39465d;
+ border-radius:15px
+}
+input{
+ flex:1;min-width:0;background:transparent;
+ border:0;outline:0;color:white;font-size:16px
+}
+button{cursor:pointer}
+.send{
+ background:#e9bd64;border:0;border-radius:10px;
+ padding:12px 18px;font-weight:bold
+}
+.message{
+ max-width:750px;width:100%;padding:16px;
+ margin:10px auto;border-radius:12px;
+ background:#202a3d;line-height:1.6
+}
+.note{text-align:center;color:#78869d;font-size:11px;margin-top:12px}
+@media(max-width:650px){
+ .sidebar{width:65px;padding:12px}
+ .sidebar .logo{font-size:13px}
+ .sidebar .newchat{font-size:0;padding:12px}
+ .history{display:none}
+ .welcome h1{font-size:27px}
+}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+ <div class="logo">TD-AI</div>
+ <button class="newchat" onclick="newChat()">+ New Chat</button>
+ <div class="history">Your AI Assistant</div>
+</aside>
+<main class="main">
+ <header>
+  <strong>TD-AI <span>Personal Assistant</span></strong>
+  <span>● Online</span>
+ </header>
+ <section class="chat" id="chat">
+  <div class="welcome" id="welcome">
+   <h1>Welcome to TD-AI</h1>
+   <p>Your AI. Your World.</p>
+   <p>What can I help you with today?</p>
+  </div>
+ </section>
+ <div class="input-area">
+  <form id="chatForm">
+   <input id="prompt" placeholder="Message TD-AI..." autocomplete="off">
+   <button class="send" type="submit">Send</button>
+  </form>
+  <div class="note">TD-AI is under development. Connect an AI model to enable replies.</div>
+ </div>
+</main>
+<script>
+const form=document.getElementById('chatForm');
+const promptBox=document.getElementById('prompt');
+const chat=document.getElementById('chat');
+function addMessage(text,type){
+ const div=document.createElement('div');
+ div.className='message';
+ div.textContent=(type==='user'?'You: ':'TD-AI: ')+text;
+ chat.appendChild(div);
+ chat.scrollTop=chat.scrollHeight;
+}
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const value=promptBox.value.trim();
+ if(!value)return;
+ document.getElementById('welcome')?.remove();
+ addMessage(value,'user');
+ addMessage('AI brain connection is coming soon!','ai');
+ promptBox.value='';
+});
+function newChat(){
+ chat.innerHTML='<div class="welcome" id="welcome"><h1>Welcome to TD-AI</h1><p>Your AI. Your World.</p><p>What can I help you with today?</p></div>';
+}
+</script>
+</body>
+</html>
