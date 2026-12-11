@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,116 +6,443 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101522">
 <title>TD-AI | Personal AI Assistant</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;background:#101522;color:#fff;
+ margin:0;
+ background:#101522;
+ color:#fff;
  font-family:Arial,sans-serif;
- display:flex;height:100vh;overflow:hidden
+ display:flex;
+ height:100vh;
+ overflow:hidden;
 }
+
 .sidebar{
- width:260px;background:#171e2d;padding:20px;
- display:flex;flex-direction:column
+ width:260px;
+ background:#171e2d;
+ padding:20px;
+ display:flex;
+ flex-direction:column;
+ flex-shrink:0;
 }
-.logo{font-size:27px;font-weight:bold;color:#e9bd64}
+
+.logo{
+ font-size:27px;
+ font-weight:bold;
+ color:#e9bd64;
+}
+
 .newchat{
- margin-top:30px;padding:13px;border:1px solid #46516a;
- border-radius:10px;color:white;background:transparent;
- cursor:pointer
+ margin-top:30px;
+ padding:13px;
+ border:1px solid #46516a;
+ border-radius:10px;
+ color:white;
+ background:transparent;
+ cursor:pointer;
 }
-.history{margin-top:30px;color:#aeb8ca;font-size:14px}
-.main{flex:1;display:flex;flex-direction:column}
+
+.newchat:hover{
+ background:#29344a;
+}
+
+.history{
+ margin-top:30px;
+ color:#aeb8ca;
+ font-size:14px;
+}
+
+.main{
+ flex:1;
+ min-width:0;
+ display:flex;
+ flex-direction:column;
+}
+
 header{
- padding:20px;border-bottom:1px solid #293145;
- display:flex;justify-content:space-between
+ padding:20px;
+ border-bottom:1px solid #293145;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
 }
-header span{color:#e9bd64}
+
+header span{
+ color:#e9bd64;
+}
+
 .chat{
- flex:1;overflow:auto;padding:25px;
- display:flex;flex-direction:column;align-items:center
+ flex:1;
+ overflow-y:auto;
+ padding:25px;
+ display:flex;
+ flex-direction:column;
 }
-.welcome{margin:auto;text-align:center}
-.welcome h1{font-size:36px}
-.welcome p{color:#9ba8bd}
-.input-area{padding:20px;max-width:850px;width:100%;margin:auto}
-form{
- display:flex;gap:10px;padding:10px;
- background:#202a3d;border:1px solid #39465d;
- border-radius:15px
+
+.welcome{
+ margin:auto;
+ text-align:center;
 }
-input{
- flex:1;min-width:0;background:transparent;
- border:0;outline:0;color:white;font-size:16px
+
+.welcome h1{
+ font-size:36px;
 }
-button{cursor:pointer}
-.send{
- background:#e9bd64;border:0;border-radius:10px;
- padding:12px 18px;font-weight:bold
+
+.welcome p{
+ color:#9ba8bd;
 }
+
 .message{
- max-width:750px;width:100%;padding:16px;
- margin:10px auto;border-radius:12px;
- background:#202a3d;line-height:1.6
+ max-width:750px;
+ width:100%;
+ padding:16px;
+ margin:10px auto;
+ border-radius:12px;
+ background:#202a3d;
+ line-height:1.6;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
 }
-.note{text-align:center;color:#78869d;font-size:11px;margin-top:12px}
+
+.message.user{
+ border:1px solid #b18a43;
+}
+
+.message.ai{
+ border:1px solid #39465d;
+}
+
+.message.error{
+ color:#ffaaaa;
+ border:1px solid #8b4545;
+}
+
+.input-area{
+ padding:20px;
+ max-width:850px;
+ width:100%;
+ margin:0 auto;
+}
+
+form{
+ display:flex;
+ gap:10px;
+ padding:10px;
+ background:#202a3d;
+ border:1px solid #39465d;
+ border-radius:15px;
+}
+
+input{
+ flex:1;
+ min-width:0;
+ background:transparent;
+ border:0;
+ outline:0;
+ color:white;
+ font-size:16px;
+}
+
+input::placeholder{
+ color:#9ba8bd;
+}
+
+button{
+ cursor:pointer;
+}
+
+.send{
+ background:#e9bd64;
+ border:0;
+ border-radius:10px;
+ padding:12px 18px;
+ font-weight:bold;
+}
+
+.send:disabled{
+ opacity:.5;
+ cursor:not-allowed;
+}
+
+.note{
+ text-align:center;
+ color:#78869d;
+ font-size:11px;
+ margin-top:12px;
+}
+
+.typing{
+ color:#e9bd64;
+ font-style:italic;
+}
+
 @media(max-width:650px){
- .sidebar{width:65px;padding:12px}
- .sidebar .logo{font-size:13px}
- .sidebar .newchat{font-size:0;padding:12px}
- .history{display:none}
- .welcome h1{font-size:27px}
+ .sidebar{
+  width:65px;
+  padding:12px;
+ }
+
+ .sidebar .logo{
+  font-size:13px;
+ }
+
+ .sidebar .newchat{
+  font-size:0;
+  padding:12px 5px;
+ }
+
+ .sidebar .newchat::after{
+  content:"+";
+  font-size:20px;
+ }
+
+ .history{
+  display:none;
+ }
+
+ .welcome h1{
+  font-size:27px;
+ }
+
+ header{
+  padding:15px 10px;
+  font-size:13px;
+ }
+
+ .chat{
+  padding:12px;
+ }
+
+ .input-area{
+  padding:12px;
+ }
+
+ .send{
+  padding:12px;
+ }
 }
 </style>
 </head>
+
 <body>
+
 <aside class="sidebar">
+
  <div class="logo">TD-AI</div>
- <button class="newchat" onclick="newChat()">+ New Chat</button>
- <div class="history">Your AI Assistant</div>
+
+ <button class="newchat" onclick="newChat()">
+ + New Chat
+ </button>
+
+ <div class="history">
+ Your AI Assistant
+ </div>
+
 </aside>
+
 <main class="main">
+
  <header>
-  <strong>TD-AI <span>Personal Assistant</span></strong>
+  <strong>
+   TD-AI <span>Personal Assistant</span>
+  </strong>
+
   <span>● Online</span>
  </header>
+
  <section class="chat" id="chat">
+
   <div class="welcome" id="welcome">
    <h1>Welcome to TD-AI</h1>
    <p>Your AI. Your World.</p>
    <p>What can I help you with today?</p>
   </div>
+
  </section>
+
  <div class="input-area">
+
   <form id="chatForm">
-   <input id="prompt" placeholder="Message TD-AI..." autocomplete="off">
-   <button class="send" type="submit">Send</button>
+
+   <input
+    id="prompt"
+    type="text"
+    placeholder="Message TD-AI..."
+    autocomplete="off"
+    required
+   >
+
+   <button
+    class="send"
+    id="sendButton"
+    type="submit"
+   >
+    Send
+   </button>
+
   </form>
-  <div class="note">TD-AI is under development. Connect an AI model to enable replies.</div>
+
+  <div class="note">
+   TD-AI AI Assistant | Your AI. Your World.
+  </div>
+
  </div>
+
 </main>
+
 <script>
-const form=document.getElementById('chatForm');
-const promptBox=document.getElementById('prompt');
-const chat=document.getElementById('chat');
+
+// TD-AI BACKEND CONNECTION
+
+const API_URL =
+"https://td-ai-api.thardevicer60.workers.dev/chat";
+
+const form = document.getElementById("chatForm");
+const promptBox = document.getElementById("prompt");
+const chat = document.getElementById("chat");
+const sendButton = document.getElementById("sendButton");
+
+
+// ADD CHAT MESSAGE
+
 function addMessage(text,type){
- const div=document.createElement('div');
- div.className='message';
- div.textContent=(type==='user'?'You: ':'TD-AI: ')+text;
+
+ const div = document.createElement("div");
+
+ div.className = "message " + type;
+
+ div.textContent =
+ (type === "user" ? "You: " : "TD-AI: ") + text;
+
  chat.appendChild(div);
- chat.scrollTop=chat.scrollHeight;
+
+ chat.scrollTop = chat.scrollHeight;
+
 }
-form.addEventListener('submit',e=>{
+
+
+// SEND MESSAGE TO AI
+
+form.addEventListener("submit",async function(e){
+
  e.preventDefault();
- const value=promptBox.value.trim();
- if(!value)return;
- document.getElementById('welcome')?.remove();
- addMessage(value,'user');
- addMessage('AI brain connection is coming soon!','ai');
- promptBox.value='';
+
+ const message = promptBox.value.trim();
+
+ if(!message) return;
+
+ // Remove welcome screen
+
+ document.getElementById("welcome")?.remove();
+
+ // Show user message
+
+ addMessage(message,"user");
+
+ promptBox.value = "";
+
+ // Disable input
+
+ promptBox.disabled = true;
+ sendButton.disabled = true;
+
+ // Loading message
+
+ const loading = document.createElement("div");
+
+ loading.className = "message typing";
+
+ loading.textContent = "TD-AI is thinking...";
+
+ chat.appendChild(loading);
+
+ chat.scrollTop = chat.scrollHeight;
+
+ try{
+
+  const response = await fetch(API_URL,{
+
+   method:"POST",
+
+   headers:{
+    "Content-Type":"application/json"
+   },
+
+   body:JSON.stringify({
+    message:message
+   })
+
+  });
+
+  const data = await response.json();
+
+  loading.remove();
+
+  if(!response.ok){
+
+   throw new Error(
+    data.error || "AI connection failed"
+   );
+
+  }
+
+  if(!data.reply){
+
+   throw new Error("AI response is empty");
+
+  }
+
+  // Display AI response
+
+  addMessage(data.reply,"ai");
+
+ }
+
+ catch(error){
+
+  loading.remove();
+
+  addMessage(
+   "Sorry! " + error.message,
+   "error"
+  );
+
+ }
+
+ finally{
+
+  promptBox.disabled = false;
+  sendButton.disabled = false;
+
+  promptBox.focus();
+
+ }
+
 });
+
+
+// NEW CHAT
+
 function newChat(){
- chat.innerHTML='<div class="welcome" id="welcome"><h1>Welcome to TD-AI</h1><p>Your AI. Your World.</p><p>What can I help you with today?</p></div>';
+
+ chat.innerHTML = `
+  <div class="welcome" id="welcome">
+   <h1>Welcome to TD-AI</h1>
+   <p>Your AI. Your World.</p>
+   <p>What can I help you with today?</p>
+  </div>
+ `;
+
+ promptBox.value = "";
+
+ promptBox.focus();
+
 }
+
 </script>
+
 </body>
 </html>
